@@ -1,0 +1,14 @@
+# build
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# env
+.env
+.env.*
+!.env.example
+.DS_Store
