@@ -1,0 +1,25 @@
+# CLAUDE.md
+
+## ブランチ運用
+
+```
+main ← develop ← feature/<内容>
+```
+
+- `main`: ある程度実装がまとまった時点でのみ更新する。`develop` → `main` の PR でのみ更新する。
+- `develop`: 開発の統合先。`feature/*` → `develop` の PR でのみ更新する。
+- `feature/<内容>`: 修正・機能追加ごとに `develop` から作成する(例: `feature/add-sauna-search`, `feature/fix-visit-date-validation`)。
+
+## Claude の作業手順
+
+1. 作業を始める前に `develop` を最新にし、`develop` から `feature/<内容>` を作成する。
+2. 実装が完了し差分ができたら、`feature/<内容>` で commit し、リモートへ push する(確認不要)。
+3. push 後、`develop` 向けの PR 作成をユーザーに提案する。PR 作成はユーザーの確認を得てから行う。
+4. PR のマージは行わない。マージはユーザーが内容を確認したうえで行う。
+
+## 禁止事項
+
+- `main` と `develop` へ直接 commit・push しない。
+- force push をしない。
+- `develop` → `main` の PR は、ユーザーに頼まれたときだけ作成する。
+- `git add -A` / `git add .` は使わず、変更したファイルを個別に指定して add する(サンドボックスで読めない `.env.example` が削除扱いで表示されるため、誤って削除をコミットしないように)。
